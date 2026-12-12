@@ -10,6 +10,8 @@
     "preview": "nuxt preview"
   },
   "devDependencies": {
+    "@nuxtjs/color-mode": "^4.2.0",
+    "@nuxtjs/i18n": "^10.8.0",
     "nuxt": "^4.7.1"
   }
 }

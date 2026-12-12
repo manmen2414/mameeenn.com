@@ -1,36 +1,55 @@
+<script setup lang="ts"></script>
+
 <template>
-  <main>
-    <h1>Nuxt is ready.</h1>
-    <p>ここからサイトを作っていきましょう。</p>
-  </main>
+  <div>
+    <h1>{{ $t("index.introduce") }}</h1>
+    <div>{{ $t("index.introduceDesc") }}</div>
+
+    <h2>{{ $t("index.programming") }}</h2>
+    <img src="https://skillicons.dev/icons?i=js,ts,lua,html,css" /><br />
+    <a class="skillicons-url" href="https://skillicons.dev" target="_blank"
+      >Icons from Skill Icons</a
+    >
+    <div>{{ $t("index.programmingDesc") }}</div>
+
+    <h2>{{ $t("index.hobbys") }}</h2>
+    <div>{{ $t("index.hobbysDesc") }}</div>
+    <img src="https://mameeenn.com/assets/laputa-img.webp" width="600" />
+
+    <h2>{{ $t("index.links") }}</h2>
+    <div>{{ $t("index.linksDesc") }}</div>
+    <div class="banners">
+      <a href="https://max7.work/" target="_blank"
+        ><img
+          src="https://max712.f5.si/banner.png"
+          height="90"
+          alt="まっくすのホームページ"
+      /></a>
+      <a href="https://lupusrain.work/" target="_blank"
+        ><img
+          src="https://lupusrain.work/assets/images/LupusRainWorks_Banner.png"
+          height="90"
+          alt="Lupusrain / 夜雨灰音"
+      /></a>
+    </div>
+    <div>
+      <span>{{ $t("index.myBanner") }}</span
+      ><a
+        href="https://github.com/manmen2414/manmen2414.github.io/tree/main/banner"
+        target="_blank"
+        >{{ $t("index.myBannerRef") }}</a
+      >
+    </div>
+
+    <MameeennBanner />
+
+    <h2>{{ $t("index.favoriteMusic") }}</h2>
+    <div>{{ $t("index.favoriteMusicDesc") }}</div>
+  </div>
 </template>
 
-<style>
-:root {
-  color-scheme: light dark;
-  font-family: system-ui, sans-serif;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background: #111827;
-  color: #f9fafb;
-}
-
-main {
-  padding: 2rem;
-  text-align: center;
-}
-
-h1 {
-  margin-bottom: 0.5rem;
-  font-size: clamp(2rem, 6vw, 4rem);
-}
-
-p {
-  color: #cbd5e1;
+<style lang="css" scoped>
+.skillicons-url {
+  font-size: 80%;
 }
 </style>

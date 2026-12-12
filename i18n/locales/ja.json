@@ -1,0 +1,22 @@
+{
+  "welcome": "ようこそ",
+  "notFound": {
+    "title": "そんなページねぇよ",
+    "desc": "うるせぇよ 黙れよ そんなページねぇよ",
+    "returnTop": "トップに戻る"
+  },
+  "index": {
+    "introduce": "どうも、まめーんです",
+    "introduceDesc": "一般的な高校生です。\n現在ホームページをNuxtとかいうようわからん技術で書き直そうとしています。",
+    "programming": "プログラミング",
+    "programmingDesc": "GitHub見れば分かるけど、使いがちな言語はだいたいこれです。\nJS or TSならTS派、LuaはCC:Tweaked用。",
+    "hobbys": "趣味活動",
+    "hobbysDesc": "GitHub見てれば何してるかわかります。MinecraftはModマルチコミュニティで活動中。\nだいぶ前の我が街の画像です。定期考査終わったら変えようと思います。",
+    "links": "リンク",
+    "linksDesc": "友達(リアルやネット)のサイトのバナーです。",
+    "myBanner": "このサイトのバナーです。",
+    "myBannerRef": "使用についてはこちらを参照",
+    "favoriteMusic": "好きな曲",
+    "favoriteMusicDesc": "新しいホームページにはきっと書いてあることでしょう。"
+  }
+}

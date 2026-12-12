@@ -1,0 +1,67 @@
+button {
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: border 0.1s ease-in-out;
+
+  &:active {
+    border: 2px solid #77d;
+  }
+}
+
+input {
+  &:not(:placeholder-shown) {
+    border: 2px solid #77d;
+  }
+
+  &:disabled {
+    cursor: no-drop;
+    border-color: transparent;
+  }
+}
+
+input,
+textarea,
+select {
+  border-radius: 5px;
+  padding: 3px 2px 3px 3px;
+  font-size: 15px;
+  transition: border 0.05s ease-in-out;
+}
+
+body {
+  --margin: 15%;
+  margin: 0px var(--margin);
+  margin-bottom: 50px;
+  width: calc(100% - var(--margin) * 2);
+}
+
+h1 {
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+h2 {
+  margin-bottom: 5px;
+}
+
+@media screen and (max-width: 700px) {
+  .modal-ui {
+    --padLR: 10px;
+    --padTop: 15vh;
+    --width: 100vw;
+    --height: 100vh;
+    background: var(--color);
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0) 7%,
+      var(--bg) 15%,
+      var(--bg) 100%
+    );
+  }
+
+  body {
+    --margin: 5%;
+  }
+}

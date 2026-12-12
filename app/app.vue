@@ -1,3 +1,6 @@
 <template>
-  <NuxtPage />
+  <SiteHeader />
+  <main>
+    <NuxtPage />
+  </main>
 </template>

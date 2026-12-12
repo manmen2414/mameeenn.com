@@ -1,0 +1,17 @@
+html.dark body {
+  background-color: #111111;
+
+  & :where(div, span, p, select, button, input, textarea) {
+    color: #d2e3e4;
+  }
+
+  & :is(select, input, textarea) {
+    background-color: #333;
+    border: 2px solid #ddd;
+  }
+
+  & button {
+    background-color: #333;
+    border: 2px solid #ddd;
+  }
+}
