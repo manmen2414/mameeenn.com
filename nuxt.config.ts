@@ -4,7 +4,7 @@ export default defineNuxtConfig({
     "~/assets/css/dark.css",
     "~/assets/css/light.css",
   ],
-  modules: ["@nuxtjs/color-mode", "@nuxtjs/i18n"],
+  modules: ["@nuxtjs/color-mode", "@nuxtjs/i18n", "@nuxt/icon/module"],
   compatibilityDate: "2026-12-12",
   devtools: { enabled: true },
   i18n: {
