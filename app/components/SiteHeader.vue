@@ -45,16 +45,16 @@ const themeIcon = computed(() => {
 
 <template>
   <header>
+    <!-- ヘッダーの表示に必要なアイコン類、なぜかnuxt.config.tsに指定するとうまくビルドできない -->
+    <p class="none">
+      <Icon name="at-icons:sun" />
+      <Icon name="at-icons:moon" />
+      <Icon name="at-icons:palette" />
+    </p>
     <NuxtLink to="/">まめーんのNew置き場</NuxtLink>
     <nav>
       <!-- <NuxtLink to="/about">About</NuxtLink> -->
     </nav>
-
-    <select class="none" v-model="$colorMode.preference">
-      <option value="system"></option>
-      <option value="light"></option>
-      <option value="dark"></option>
-    </select>
 
     <div class="right">
       <button class="iconbtn" @click="nextTheme()">
