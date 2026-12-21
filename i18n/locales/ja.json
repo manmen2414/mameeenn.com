@@ -13,13 +13,13 @@
     "programming": "プログラミング",
     "programmingDesc": "GitHub見れば分かるけど、使いがちな言語はだいたいこれです。\nJS or TSならTS派、LuaはCC:Tweaked用。",
     "hobbys": "趣味活動",
-    "hobbysDesc": "GitHub見てれば何してるかわかります。MinecraftはModマルチコミュニティで活動中。\nだいぶ前の我が街の画像です。定期考査終わったら変えようと思います。",
+    "hobbysDesc": "GitHub見てれば何してるかわかります。MinecraftはModマルチコミュニティで活動中。\nこれはその我が街の画像です。たぶん4ヶ月位育ててます。",
     "links": "リンク",
     "linksDesc": "友達(リアルやネット)のサイトのバナーです。",
     "myBanner": "このサイトのバナーです。",
     "myBannerRef": "使用についてはこちらを参照",
     "favoriteMusic": "好きな曲",
-    "favoriteMusicDesc": "新しいホームページにはきっと書いてあることでしょう。"
+    "favoriteMusicDesc": "たぶんそのうち書きます。たぶん。"
   },
   "listening": {
     "fetching": "再生中の曲を取得中...",
