@@ -15,4 +15,10 @@ export default defineNuxtConfig({
     defaultLocale: "ja",
     strategy: "no_prefix",
   },
+  icon: {
+    clientBundle: {
+      scan: true,
+      icons: ["at-icons:sun", "at-icons:moon", "at-icons:palette"],
+    },
+  },
 });
