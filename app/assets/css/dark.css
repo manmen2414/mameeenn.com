@@ -1,5 +1,7 @@
-html.dark body {
+:where(html.dark body) {
   background-color: #111111;
+  --link-unvisited: #4b4bff;
+  --link-visited: #736091;
 
   & :where(div, span, p, select, button, input, textarea) {
     color: #d2e3e4;
@@ -13,5 +15,9 @@ html.dark body {
   & button {
     background-color: #333;
     border: 2px solid #ddd;
+
+    &.iconbtn:hover > span {
+      color: #9999ff;
+    }
   }
 }

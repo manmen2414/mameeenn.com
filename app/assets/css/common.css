@@ -1,3 +1,5 @@
+/* #region 入力系 */
+
 button {
   border-radius: 5px;
   padding: 4px 10px;
@@ -5,8 +7,22 @@ button {
   cursor: pointer;
   transition: border 0.1s ease-in-out;
 
+  &:hover {
+    border: 2px solid #5555b3;
+  }
+
   &:active {
-    border: 2px solid #77d;
+    border: 2px solid #5555b3;
+  }
+
+  &.iconbtn {
+    background: none;
+    padding: 0;
+    border: none;
+
+    &:active {
+      transform: scale(1.1);
+    }
   }
 }
 
@@ -30,6 +46,9 @@ select {
   transition: border 0.05s ease-in-out;
 }
 
+/* #endregion */
+/* #region 要素改変系 */
+
 body {
   --margin: 15%;
   margin: 0px var(--margin);
@@ -44,6 +63,29 @@ h1 {
 h2 {
   margin-bottom: 5px;
 }
+/* #endregion */
+/* #region 変数からの色適用*/
+
+:where(a) {
+  color: var(--link-unvisited);
+
+  &:where(:visited) {
+    color: var(--link-visited);
+  }
+}
+/* #endregion */
+/* #region ヘルパークラス */
+
+.none {
+  display: none;
+}
+
+.preline {
+  white-space: pre-line;
+}
+
+/* #endregion */
+/* #region media */
 
 @media screen and (max-width: 700px) {
   .modal-ui {
@@ -65,3 +107,5 @@ h2 {
     --margin: 5%;
   }
 }
+
+/* #endregion */

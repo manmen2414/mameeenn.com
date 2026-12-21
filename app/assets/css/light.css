@@ -1,17 +1,23 @@
-html:not(.dark) body {
-  background-color: #d2e3e4;
+:where(html.light body) {
+  background-color: #d1d3d3;
+  --link-unvisited: #1d1dc0;
+  --link-visited: #864eac;
 
   & :where(div, span, p, select, button, input, textarea) {
     color: #050505;
   }
 
-  & :is(select, input, textarea) {
+  & :where(select, input, textarea) {
     background-color: #ddd;
     border: 2px solid #333;
   }
 
-  & button {
+  & :where(button) {
     background-color: #ddd;
     border: 2px solid #333;
+
+    &.iconbtn:hover > span {
+      color: #4444ff;
+    }
   }
 }
