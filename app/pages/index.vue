@@ -3,17 +3,20 @@
 <template>
   <div>
     <h1>{{ $t("index.introduce") }}</h1>
-    <div>{{ $t("index.introduceDesc") }}</div>
+    <div class="preline">{{ $t("index.introduceDesc") }}</div>
+
+    <div style="margin-bottom: 20px"></div>
+    <Listening src="https://listening.mameeenn.com/"></Listening>
 
     <h2>{{ $t("index.programming") }}</h2>
     <img src="https://skillicons.dev/icons?i=js,ts,lua,html,css" /><br />
     <a class="skillicons-url" href="https://skillicons.dev" target="_blank"
       >Icons from Skill Icons</a
     >
-    <div>{{ $t("index.programmingDesc") }}</div>
+    <div class="preline">{{ $t("index.programmingDesc") }}</div>
 
     <h2>{{ $t("index.hobbys") }}</h2>
-    <div>{{ $t("index.hobbysDesc") }}</div>
+    <div class="preline">{{ $t("index.hobbysDesc") }}</div>
     <img src="https://mameeenn.com/assets/laputa-img.webp" width="600" />
 
     <h2>{{ $t("index.links") }}</h2>
@@ -21,7 +24,7 @@
     <div class="banners">
       <a href="https://max7.work/" target="_blank"
         ><img
-          src="https://max712.f5.si/banner.png"
+          src="https://max7.work/banner.png"
           height="90"
           alt="まっくすのホームページ"
       /></a>

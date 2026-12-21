@@ -1,9 +1,11 @@
 {
-  "welcome": "ようこそ",
   "notFound": {
     "title": "そんなページねぇよ",
     "desc": "うるせぇよ 黙れよ そんなページねぇよ",
     "returnTop": "トップに戻る"
+  },
+  "general": {
+    "errorHappened": "エラーが発生しました..."
   },
   "index": {
     "introduce": "どうも、まめーんです",
@@ -18,5 +20,13 @@
     "myBannerRef": "使用についてはこちらを参照",
     "favoriteMusic": "好きな曲",
     "favoriteMusicDesc": "新しいホームページにはきっと書いてあることでしょう。"
+  },
+  "listening": {
+    "fetching": "再生中の曲を取得中...",
+    "notListening": "現在、何も再生していません",
+    "notListeningTitle": "再生中の曲はありません",
+    "notListeningDesc": "スマホで聞いてるかも？",
+    "playingInfo": "{player}を再生中",
+    "playingInfoGeneric": "再生中"
   }
 }

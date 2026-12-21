@@ -1,15 +1,17 @@
 {
-  "welcome": "Welcome",
   "notFound": {
     "title": "Page not found",
     "desc": "java.lang.NullPointerException",
     "returnTop": "Return to top"
   },
+  "general": {
+    "errorHappened": "An error has occurred"
+  },
   "index": {
     "introduce": "Hi, I'm Mameeenn",
     "introduceDesc": "I'm normally high school student.\nI'm trying to rewrite the homepage with nuxt.",
     "programming": "Programming",
-    "programmingDesc": "GitHub profile should give you a general idea. \nI like TypeScript better of JavaScript. Lua is for CC:Tweaked.",
+    "programmingDesc": "GitHub profile should give you a general idea. \nI like TypeScript better of JavaScript. I learned Lua for CC:Tweaked.",
     "hobbys": "Hobby activities",
     "hobbysDesc": "My GitHub repository will demonstrate my hobbies. \nI play Minecraft (modded) in my multiplayer community: ",
     "links": "Links",
@@ -18,5 +20,13 @@
     "myBannerRef": "\nPlease refer to GitHub for usage instructions.",
     "favoriteMusic": "Favorite musics",
     "favoriteMusicDesc": "This contents will be written in a new homepage. (maybe)"
+  },
+  "listening": {
+    "fetching": "Fetching my playing music...",
+    "notListening": "Not playing now (on my computer)",
+    "notListeningTitle": "I'm not playing music",
+    "notListeningDesc": "Music playing from the phone cannot be shown.",
+    "playingInfo": "Playing from {player}",
+    "playingInfoGeneric": "Playing"
   }
 }
