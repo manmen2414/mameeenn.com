@@ -1,4 +1,14 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+useSeoMeta({
+  title: "まめーん / Mameeenn",
+  description: `「まめーん」という名義で生きている高校生。
+A high school student who goes by the name "Mameeenn".`,
+  ogTitle: "まめーん / Mameeenn",
+  ogDescription: `「まめーん」という名義で生きている高校生。
+A high school student who goes by the name "Mameeenn".`,
+  ogImage: "https://mameeenn.com/banner/banner_n.webp",
+});
+</script>
 
 <template>
   <div>
