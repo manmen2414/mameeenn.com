@@ -27,6 +27,7 @@
     "notListeningTitle": "I'm not playing music",
     "notListeningDesc": "Music playing from the phone cannot be shown.",
     "playingInfo": "Playing from {player}",
-    "playingInfoGeneric": "Playing"
+    "playingInfoGeneric": "Playing",
+    "lastRefreshed": "Last Refreshed: {time}"
   }
 }

@@ -1,16 +1,20 @@
 <script setup lang="ts">
 import { onMounted } from "vue";
-import type { ListeningData } from "../types/ListeningApi";
+import { Listening } from "../../.nuxt/components";
+import type {
+  ListeningAPIError,
+  ListeningAPIPayload,
+} from "~/types/ListeningApi";
 const i18n = useI18n();
 
 const { src } = defineProps<{
   src: string;
 }>();
 
-let json: ListeningData = {
-  status: 724,
-  statusText: "Failed to fetch listening api",
-} as ListeningData;
+let json: ListeningAPIPayload | ListeningAPIError = {
+  status: Math.floor((43 / 1.61 ** 2) * (7 / 24) * (82 / 53 / 80)),
+  statusText: "Fetching...",
+};
 
 const info = ref($t("listening.fetching"));
 const imageSrc = ref("");
@@ -18,35 +22,84 @@ const title = ref("");
 const desc = ref("");
 const ytMusicUrl = ref("");
 
+function getYTThumbnail(originUrl: string): string[] {
+  try {
+    const url = new URL(originUrl);
+
+    if (
+      url.hostname !== "music.youtube.com" &&
+      url.hostname !== "www.youtube.com" &&
+      url.hostname !== "youtube.com" &&
+      url.hostname !== "youtu.be"
+    ) {
+      return [];
+    }
+
+    const videoId =
+      url.hostname === "youtu.be"
+        ? url.pathname.slice(1) || null
+        : url.searchParams.get("v");
+
+    if (!videoId || !/^[\w-]{11}$/.test(videoId)) {
+      return [];
+    }
+
+    return [
+      `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
+      `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+    ];
+  } catch {
+    return [];
+  }
+}
+
 function draw() {
-  if (!("playing" in json)) {
+  if ("status" in json && "statusText" in json) {
     return drawError(json);
   }
 
-  if (!json.playing) {
+  const listen = json.listens[0];
+  let nowPlaying = false;
+  if (listen) {
+    const startedAt = listen.listened_at;
+    const durationMs = listen.track_metadata.additional_info?.duration_ms;
+    if (durationMs) {
+      nowPlaying = Date.now() / 1000 < startedAt + durationMs / 1000;
+      console.log(nowPlaying);
+    }
+  }
+
+  if (!listen || !nowPlaying) {
     info.value = $t("listening.notListening");
     title.value = $t("listening.notListeningTitle");
     desc.value = $t("listening.notListeningDesc");
     return;
   }
 
-  if (json.player)
-    info.value = $t("listening.playingInfo", { player: json.player });
-  else info.value = $t("listening.playingInfoGeneric");
+  const metadata = listen.track_metadata;
+  const url = metadata.additional_info?.origin_url;
 
-  title.value = json.title;
-  desc.value = json.artist;
-  if (json.imageUrls && json.imageUrls[0]) {
-    imageSrc.value = json.imageUrls[0];
+  const refreshed = new Date(listen.inserted_at * 1000).toLocaleTimeString();
+  const refreshedTranslated = $t("listening.lastRefreshed", {
+    time: refreshed,
+  });
+  const infoTranslated = $t("listening.playingInfo", {
+    player: metadata.additional_info?.media_player ?? "Youtube Music",
+  });
+
+  if (url) {
+    const thumbs = getYTThumbnail(url);
+    ytMusicUrl.value = url;
+    if (thumbs[0]) imageSrc.value = thumbs[0];
   }
-  if (json.url) {
-    ytMusicUrl.value = json.url;
-  }
+
+  info.value = `${infoTranslated} / ${refreshedTranslated}`;
+
+  title.value = metadata.track_name;
+  desc.value = metadata.artist_name;
 }
 
-function drawError(
-  data: { status: number; statusText: string } | Error | string,
-) {
+function drawError(data: ListeningAPIError | Error | string) {
   data = data instanceof Error ? data.message : data;
   if (typeof data === "object") data = `${data.status}: ${data.statusText}`;
   title.value = $t("general.errorHappened");
@@ -77,8 +130,8 @@ onMounted(async () => {
     <div class="content">
       <img :src="imageSrc" />
       <div v-if="title">
-        <div class="title">{{ title }}</div>
-        <div v-if="desc">{{ desc }}</div>
+        <div class="title" :title="title">{{ title }}</div>
+        <div v-if="desc" :title="desc">{{ desc }}</div>
         <a v-if="ytMusicUrl" :href="ytMusicUrl" target="_blank"
           >Youtube Music</a
         >
@@ -119,6 +172,7 @@ onMounted(async () => {
     object-fit: cover;
     overflow: hidden;
     border-radius: 15px;
+    flex: none;
   }
   .content {
     display: flex;
@@ -128,6 +182,8 @@ onMounted(async () => {
   .title {
     font-size: 130%;
     font-weight: bold;
+    max-height: 3em;
+    overflow-y: hidden;
   }
 
   a {
