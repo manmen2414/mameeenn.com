@@ -61,11 +61,10 @@ function draw() {
   const listen = json.listens[0];
   let nowPlaying = false;
   if (listen) {
-    const startedAt = listen.listened_at;
+    const startedAt = listen.inserted_at;
     const durationMs = listen.track_metadata.additional_info?.duration_ms;
     if (durationMs) {
       nowPlaying = Date.now() / 1000 < startedAt + durationMs / 1000;
-      console.log(nowPlaying);
     }
   }
 
