@@ -13,7 +13,7 @@ interface ErrorStatus {
   statusText: string;
 }
 
-let json: ErrorStatus | AeriTrack | null = {
+let json: ErrorStatus | AeriTrack | null | "null" = {
   status: Math.floor((43 / 1.61 ** 2) * (7 / 24) * (82 / 53 / 80)),
   statusText: "Fetching...",
 };
@@ -56,7 +56,8 @@ function getYTThumbnail(originUrl: string): string[] {
 }
 
 function draw() {
-  if (!json) {
+  // ミスで"null"が返ってくる、いつか修正するわ
+  if (!json || json === "null") {
     info.value = $t("listening.notListening");
     title.value = $t("listening.notListeningTitle");
     desc.value = $t("listening.notListeningDesc");
