@@ -8,7 +8,7 @@ setSEO();
     <div class="preline">{{ $t("index.introduceDesc") }}</div>
 
     <div style="margin-bottom: 20px"></div>
-    <Listening src="https://listening.mameeenn.com/"></Listening>
+    <Listening src="https://playing.mameeenn.com"></Listening>
 
     <h2>{{ $t("index.programming") }}</h2>
     <img src="https://skillicons.dev/icons?i=js,ts,lua,html,css" /><br />

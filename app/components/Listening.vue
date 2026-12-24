@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import { onMounted } from "vue";
 import { Listening } from "../../.nuxt/components";
-import type {
-  ListeningAPIError,
-  ListeningAPIPayload,
-} from "~/types/ListeningApi";
+import type { AeriTrack } from "~/types/ListeningApi";
 const i18n = useI18n();
 
 const { src } = defineProps<{
   src: string;
 }>();
 
-let json: ListeningAPIPayload | ListeningAPIError = {
+interface ErrorStatus {
+  status: number;
+  statusText: string;
+}
+
+let json: ErrorStatus | AeriTrack | null = {
   status: Math.floor((43 / 1.61 ** 2) * (7 / 24) * (82 / 53 / 80)),
   statusText: "Fetching...",
 };
@@ -54,36 +56,25 @@ function getYTThumbnail(originUrl: string): string[] {
 }
 
 function draw() {
-  if ("status" in json && "statusText" in json) {
-    return drawError(json);
-  }
-
-  const listen = json.listens[0];
-  let nowPlaying = false;
-  if (listen) {
-    const startedAt = listen.inserted_at;
-    const durationMs = listen.track_metadata.additional_info?.duration_ms;
-    if (durationMs) {
-      nowPlaying = Date.now() / 1000 < startedAt + durationMs / 1000;
-    }
-  }
-
-  if (!listen || !nowPlaying) {
+  if (!json) {
     info.value = $t("listening.notListening");
     title.value = $t("listening.notListeningTitle");
     desc.value = $t("listening.notListeningDesc");
     return;
   }
 
-  const metadata = listen.track_metadata;
-  const url = metadata.additional_info?.origin_url;
+  if ("status" in json && "statusText" in json) {
+    return drawError(json);
+  }
 
-  const refreshed = new Date(listen.inserted_at * 1000).toLocaleTimeString();
-  const refreshedTranslated = $t("listening.lastRefreshed", {
-    time: refreshed,
-  });
+  const url = json.additional_info?.origin_url;
+
+  // const refreshed = new Date(json.inserted_at * 1000).toLocaleTimeString();
+  // const refreshedTranslated = $t("listening.lastRefreshed", {
+  //   time: refreshed,
+  // });
   const infoTranslated = $t("listening.playingInfo", {
-    player: metadata.additional_info?.media_player ?? "Youtube Music",
+    player: json.additional_info?.media_player ?? "Youtube Music",
   });
 
   if (url) {
@@ -92,10 +83,10 @@ function draw() {
     if (thumbs[0]) imageSrc.value = thumbs[0];
   }
 
-  info.value = `${infoTranslated} / ${refreshedTranslated}`;
+  info.value = `${infoTranslated}`;
 
-  title.value = metadata.track_name;
-  desc.value = metadata.artist_name;
+  title.value = json.track_name;
+  desc.value = json.artist_name;
 }
 
 function drawError(data: ListeningAPIError | Error | string) {
