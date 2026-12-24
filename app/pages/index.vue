@@ -49,7 +49,28 @@ setSEO();
     <MameeennBanner />
 
     <h2>{{ $t("index.favoriteMusic") }}</h2>
-    <div>{{ $t("index.favoriteMusicDesc") }}</div>
+    <div>
+      <span>{{ $t("index.favoriteMusicDesc") }}</span>
+      <a target="_blank" href="https://aerimusic.app/">aerimusic.app</a>
+    </div>
+    <ul>
+      <li>
+        <a
+          href="https://youtube.com/playlist?list=PLIU00uMfnK0NMBJ4f7ZKs6gr31W3GGT1g"
+          >{{ $t("index.faviriteMusicPlaylist") }}</a
+        >
+      </li>
+      <li>
+        <a href="https://listenbrainz.org/user/Mameeenn/">{{
+          $t("index.ListenBrainzName")
+        }}</a>
+      </li>
+      <li>
+        <a href="https://www.last.fm/user/Mameeenn">{{
+          $t("index.lastfmName")
+        }}</a>
+      </li>
+    </ul>
   </div>
 </template>
 

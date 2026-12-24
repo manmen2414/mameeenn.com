@@ -19,7 +19,10 @@
     "myBanner": "This is a banner for my website.",
     "myBannerRef": "\nPlease refer to GitHub for usage instructions.",
     "favoriteMusic": "Favorite musics",
-    "favoriteMusicDesc": "This content will be written maybe later (maybe)."
+    "favoriteMusicDesc": "I use Youtube Music from Aeri. This is useful: ",
+    "faviriteMusicPlaylist": "Youtube Playlist",
+    "ListenBrainzName": "ListenBrainz (Primary)",
+    "lastfmName": "Last.fm"
   },
   "listening": {
     "fetching": "Fetching my playing music...",

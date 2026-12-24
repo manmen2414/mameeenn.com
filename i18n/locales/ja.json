@@ -19,7 +19,10 @@
     "myBanner": "このサイトのバナーです。",
     "myBannerRef": "使用についてはこちらを参照",
     "favoriteMusic": "好きな曲",
-    "favoriteMusicDesc": "たぶんそのうち書きます。たぶん。"
+    "favoriteMusicDesc": "主にYoutube MusicをAeriで聞いています。便利ですよ: ",
+    "faviriteMusicPlaylist": "Youtubeプレイリスト",
+    "ListenBrainzName": "ListenBrainz (メイン)",
+    "lastfmName": "Last.fm"
   },
   "listening": {
     "fetching": "再生中の曲を取得中...",
